@@ -1,9 +1,8 @@
-<title>ES Nov 27 Playbook</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ES Nov 30 Playbook</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
+/* Layout: one trading-desk sheet, same as the Nov 20 Playbook. Left: to-scale price ladder. Right: decision flow at the open and setup cards. Then: what each source says. Bottom: rules strip. */
 :root {
   --bg: #eef1f5; --panel: #ffffff; --panel-2: #f6f8fb; --fg: #16202c; --muted: #5a6778;
   --line: #d6dde6; --line-strong: #9aa7b6; --short: #c7362f; --long: #16834d; --gamma: #6c46d6;
@@ -35,9 +34,9 @@ body {
 .wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px; }
 header { display: grid; gap: 14px; }
 .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.runtime { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--info); color: var(--info); justify-self: start; }
+.dry { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--pivot); color: var(--pivot); justify-self: start; }
 h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 56px); line-height: .95; margin: 0; letter-spacing: .01em; text-wrap: balance; }
-h1 .dn { color: var(--short); } h1 .up { color: var(--long); }
+h1 .dn { color: var(--short); }
 .thesis { font-size: 16px; max-width: 72ch; margin: 0; }
 .thesis b { font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -94,228 +93,26 @@ h2 { font-family: var(--display); font-weight: 700; font-size: 24px; letter-spac
 footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
 footer a { color: var(--info); }
 </style>
-
+</head><body>
 <div class="wrap">
   <header>
-    <span class="runtime">Run Fri Nov 27, 11:55 AM ET · on demand from VATS · session under way (E period, 5 min left) · updates the 10:31 AM run</span>
-    <div class="eyebrow">ES1! · Fri Nov 27, 2026 · half day (options settle 13:00 ET) · weekly expiration · from the app's strings: TLADe, TanukiTrade, XposureFlow and the 30-minute RTH profile · checked against Dalton</div>
-    <h1>ES Nov 27 Playbook: <span class="up">failed drive turned into a normal-variation day up</span> · <span class="dn">7314 pin caps it into the settle</span></h1>
-    <p class="thesis"><b>11:55 update. Still bullish, but the move is mostly done.</b> The 10:31 plan played out in full. C held the 7253 pivot (low 7253.75), went through the 7264 wall and closed at 7277.5. D balanced at 7268–7284. E then extended above the IB high 7288.5 to <b>7307.75</b> and sits at 7300. That's a <b>normal-variation day up</b>: an open-drive down that failed, a P-shaped profile, and value so far at 7245–7293 (POC 7279), above Thursday's. The P shape after an overnight liquidation is the short-covering pattern. The next ceiling is the biggest strike of the day: <b>7310–7314</b>. TLADe has a $894M call wall there, XF's T+1 book puts <b>+74.7B</b> at 7314 (four times any other strike), and Tanuki has C1, cT and Ab1 at 7310. The 0DTE EM top is 7322. With +103B net dealer gamma and 65 minutes to the 13:00 settle, <b>expect a pin at 7299–7314</b>. The plan: <b>buy 7285–7293 retests of the IB high (the pivot) and fade the first test of 7309–7316.</b> Two 30-minute closes back below 7284 would mean the extension failed.</p>
-    <div class="chips">
-      <div class="chip"><span>Last</span><b>7303.75</b><span>11:55, E period</span></div>
-      <div class="chip"><span>Open</span><b>7286.25</b><span>OD down, failed</span></div>
-      <div class="chip"><span>RTH range</span><b>7222.75–7307.75</b><span>IB 65.75 · ext up C, E</span></div>
-      <div class="chip"><span>Settle (Thu)</span><b>7234.5</b></div>
-      <div class="chip"><span>ON range</span><b>7236.5–7343</b><span>liquidated, then rebought</span></div>
-      <div class="chip pivot"><span>Pivot</span><b>7289</b></div>
-      <div class="chip pivot"><span>Change</span><b>7232.5</b></div>
-      <div class="chip short"><span>Invalidation</span><b>7222</b></div>
-      <div class="chip gamma"><span>Pin</span><b>7314 · 7299 · 7289</b></div>
-      <div class="chip gamma"><span>Zero gamma / HVL</span><b>7222 · 7185</b></div>
-      <div class="chip short"><span>Resistance</span><b>7309–7316 · 7322</b></div>
-      <div class="chip long"><span>Support</span><b>7285–7293 · 7262–7270</b></div>
-      <div class="chip"><span>XF 0DTE EM</span><b>7071–7322</b></div>
-    </div>
+    <div class="eyebrow">ES1! · Mon Nov 30, 2026 · built Sun Nov 29 15:58 ET by VATS from TLADe, TanukiTrade, XposureFlow and the 30-minute profile</div>
+    <h1>ES Nov 30 Playbook: <span class="">Long above 7289, 7313 wall decides</span></h1>
+    <p class="thesis">Price recovered the Nov 20 break and settled 7310.5 in the upper half of prior value above the 7286-7295 POC/HVL band, so the bias stays long. Acceptance above the 7313-7321 call wall and VAH opens 7339 and 7363, while two 30m closes below 7258 flip the bias short toward 7222.</p>
+    <div class="chips"><div class="chip "><span>Settle</span><b>7310.5</b></div><div class="chip "><span>Prior value</span><b>7260–7320</b><span>POC 7284</span></div><div class="chip pivot"><span>Pivot</span><b>7289</b></div><div class="chip pivot"><span>Change</span><b>7258</b></div><div class="chip short"><span>Invalidation</span><b>7221</b></div><div class="chip gamma"><span>Zero gamma</span><b>6838</b></div></div>
   </header>
-
   <div class="main">
-    <section class="panel" aria-labelledby="ladder-h">
-      <div>
-        <h2 id="ladder-h">Level ladder</h2>
-        <p class="sub">Drawn to scale, 7200–7350. Thicker lines mark levels where three or more sources agree.</p>
-      </div>
-      <div class="ladder-scroll">
-        <svg id="ladder" viewBox="0 0 680 810" role="img" aria-label="ES price ladder from 7200 to 7350 showing TLADe wall sizes, setup zones, no-trade zones, the 7289 pivot, the 7232.5 change line, the 7222 invalidation and the 7303.75 last"></svg>
-      </div>
-      <div class="legend">
-        <span><i style="background:color-mix(in srgb, var(--short) 40%, transparent); border:1px solid var(--short)"></i>Short zone</span>
-        <span><i style="background:color-mix(in srgb, var(--long) 40%, transparent); border:1px solid var(--long)"></i>Long zone</span>
-        <span><i style="background:var(--gamma)"></i>TLADe wall (length = size)</span>
-        <span><i style="background:repeating-linear-gradient(135deg, var(--line-strong) 0 2px, transparent 2px 6px)"></i>No-trade</span>
-        <span><i style="background:var(--pivot); height:3px"></i>Pivot / change / invalidation</span>
-      </div>
-    </section>
-
+    <section class="panel"><div><h2>Level ladder</h2><p class="sub">Merged levels near price (line weight = how many sources agree), setup zones, no-trade zones, and the pivot, change and invalidation lines.</p></div>
+      <div class="ladder-scroll"><svg id="ladder" viewBox="0 0 680 900" role="img" aria-label="ES price ladder"></svg></div></section>
     <div style="display:grid; gap:20px; min-width:0">
-      <section class="panel" aria-labelledby="flow-h">
-        <div>
-          <h2 id="flow-h">Extension above the IB: will it hold into the pin?</h2>
-          <p class="sub">Scenarios update on 30-minute period closes, and the Scenario Map indicator tracks them live. The reference is Thursday's thin holiday session: VAH 7253, POC 7245, VAL 7241, low and late low 7232.5. Globex ran 7236.5–7343 (POC 7319), 100% above the settle: long inventory, liquidated in A, then bought back from 7222.75. Scenario X has been live since B: B, C and D all closed above 7253, and E is at 7303.75.</p>
-        </div>
-        <div class="flow">
-          <div class="open-node">9:30 open 7286.25 → A/B low 7222.75 → C 7277.5 → D 7280.25 → E 7307.75, now 7303.75</div>
-          <div class="branches">
-            <div class="br" style="--c: var(--short)">
-              <div class="when">below 7232.5 (Thursday low)</div>
-              <div class="name">A · Below the range</div>
-              <p>The whole rally failed: a 70-point reversal in under an hour. No longs until a second test of 7222 (TLADe zero gamma, today's low). Two 30-minute closes below 7222: sell for 7185.</p>
-              <div class="live">live: none (out of reach before the settle)</div>
-            </div>
-            <div class="br" style="--c: var(--info)">
-              <div class="when">7232.5 – 7253 (inside Thu value)</div>
-              <div class="name">C · Inside value</div>
-              <p>The E extension failed hard and price is back in Thursday's value. Rotate around Thursday's POC 7245. Half size. Buy 7222 only on a second test.</p>
-              <div class="live">live: B (7266 long, from above)</div>
-            </div>
-            <div class="br" style="--c: var(--long)">
-              <div class="when">above 7253 (Thu VAH) · <b>now 7303.75</b></div>
-              <div class="name">X · Above VAH</div>
-              <p>Normal-variation day up. Buy 7285–7293 retests of the IB high for 7300, then 7312. Fade the first test of 7309–7316 (the 7314 pin). Skip 7294–7308. Two closes below 7284 move the trade to the 7283 short.</p>
-              <div class="live">live: A (7312 fade), A (7289 long), B (7266 long), B− (7283 short), C (7325 break)</div>
-            </div>
-          </div>
-          <div class="followon">
-            <span class="k" style="color:var(--long)">A → B</span>
-            <p>Two 30-minute closes back above 7232.5 from below: buy 7262–7270 retests of the old 7264 wall for 7280, then 7289. <span class="tag" style="--c: var(--long)">B</span></p>
-            <span class="k" style="color:var(--pivot)">Any → change</span>
-            <p>Two 30-minute closes below 7232.5 (Thursday's low, below the settle and the overnight low): the bull case is weakening. No longs above 7241. Sell 7245–7253 retests for 7233, then 7224.</p>
-            <span class="k" style="color:var(--pivot)">Any → off</span>
-            <p>Two 30-minute closes below 7222 (TLADe zero gamma and today's low): the bull case is off. Sell 7224–7232 retests for 7214, then 7185.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel" aria-labelledby="setups-h">
-        <div>
-          <h2 id="setups-h">Setups</h2>
-          <p class="sub">Ranked by how many independent signals line up at each level. R = reward ÷ risk from the zone's middle. Every stop sits beyond the zone and at least 13 points from its middle. Gamma is positive everywhere near price (+37B to +45B from 7250 to 7350; XF's book +103B), so fades and pin trades grade higher and breaks grade lower. Half day, opex, thin tape, about an hour of options left: half size.</p>
-        </div>
-        <div class="setups">
-          <div class="setup" style="--c: var(--short)">
-            <div class="grade">A<small>SHORT</small></div>
-            <div>
-              <h3>7312 call-wall pin fade (first test)</h3>
-              <p class="why">The biggest strike in all three sources: XF's T+1 book +74.7B at 7314.25 (next is +18.6B), TLADe's $894M call wall 7314, Tanuki C1 7310 (100), cT 7310, Ab1, CV and C4 7315. The 0DTE EM top 7322 is just above. On a pin into the 13:00 settle, the first test should stall. The MP leg is weaker: E's high 7307.75 is a fresh extension, not excess yet. Take T1 fast.</p>
-              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7309–7316</b><b>7327</b><b>7300 · 7289 · 7280</b><b>0.9 / 1.6 / 2.2</b></div>
-            </div>
-          </div>
-          <div class="setup" style="--c: var(--long)">
-            <div class="grade">A<small>LONG</small></div>
-            <div>
-              <h3>7289 IB high / max pain retest long (the pivot)</h3>
-              <p class="why">The IB high 7288.5 and the open 7286.25, TLADe max pain 7289 and its $195M call, XF 7289 (+8.3B), the overnight mid 7290. Dalton: on a normal-variation day up, the IB high should hold as support once it is extended through. XF 7284 is short gamma (−7.6B), so a break below 7285 can be quick. Keep the stop.</p>
-              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7285–7293</b><b>7276</b><b>7300 · 7312</b><b>0.8 / 1.8</b></div>
-            </div>
-          </div>
-          <div class="setup" style="--c: var(--long)">
-            <div class="grade">B<small>LONG</small></div>
-            <div>
-              <h3>7266 old call wall, now support</h3>
-              <p class="why">TLADe now grades 7264 as support (ex-resistance, 62% hold) with the $913M wall, VBH 7264, D's low 7268 and Tanuki C5/Ab2 7260. It's the bottom of the D balance. Only on a deep pullback.</p>
-              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7262–7270</b><b>7253</b><b>7280 · 7289</b><b>1.1 / 1.8</b></div>
-            </div>
-          </div>
-          <div class="setup" style="--c: var(--short)">
-            <div class="grade">B−<small>SHORT</small></div>
-            <div>
-              <h3>7283 failed-extension short</h3>
-              <p class="why">Only after two 30-minute closes back below 7284 (XF −7.6B, D high, Tanuki P2 7280). Then the extension above the IB has failed and the day turns back into the D balance. Graded down: positive gamma favors a pin over a run.</p>
-              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7280–7287</b><b>7297</b><b>7266 · 7254</b><b>1.3 / 2.2</b></div>
-            </div>
-          </div>
-          <div class="setup" style="--c: var(--long)">
-            <div class="grade">C<small>LONG</small></div>
-            <div>
-              <h3>7325 wall breakout long</h3>
-              <p class="why">Only after a 30-minute close above 7322 (the EM top). Gamma is +37B to +45B there, so a break above the pin is unlikely before the settle. The targets are the overnight high 7343 (TLADe's delta flip) and the $760M wall 7364.</p>
-              <div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7322–7328</b><b>7312</b><b>7343 · 7364</b><b>1.4 / 3.0</b></div>
-            </div>
-          </div>
-          <div class="setup" style="--c: var(--line-strong)">
-            <div class="grade">—<small>DROPPED</small></div>
-            <div>
-              <h3>Played out in C to E (10:30–11:55)</h3>
-              <p class="why">The 7250 pivot long filled at C's low 7253.75 and reached all three targets (7264, 7275, 7288). The 7269 tail long filled in C and reached 7288 and 7300. The 7264 wall fade was stopped at 7279 in C, and the 7288 fade was stopped at 7302 in E. The 7223 and 7206 trades never came into play.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section class="panel"><div><h2>Where does it trade?</h2><p class="sub">Scenarios switch on 30-minute closes. No trades before 10:00.</p></div>
+        <div class="flow"><div class="open-node">No trades before 10:00 ET. Month-end session so expect rebalancing flows late. Mark 7289 pivot and the 7313-7321 wall zone.</div><div class="branches"><div class="br" style="--c: var(--short)"><div class="when">below 7222.75 (prior low)</div><div class="name">A · Below range</div><p>Below 7222 the long thesis is dead. Only sell failed retests of 7213-7222 toward 7180 then 7160.</p></div><div class="br" style="--c: var(--info)"><div class="when">inside prior range</div><div class="name">C · Inside</div><p>Inside 7260-7320 fade the edges at reduced size. Skip 7293-7309. Short only after two 5m closes below 7282.</p></div><div class="br" style="--c: var(--pivot)"><div class="when">above 7320 (prior VAH)</div><div class="name">X · Above value</div><p>Above 7321 on two 5m closes buy pullbacks into 7313-7321 for 7339 then 7362. Fade 7336-7344 only on clear rejection.</p></div></div><div class="followon"><span class="k" style="color:var(--long)">A → B</span><p>Back above 7222 after A: wait for two 5m closes above 7230 then buy toward 7258 and 7286 with a stop under the low.</p><span class="k" style="color:var(--pivot)">Change (W)</span><p>Two 30m closes below 7258 flip bias short. Sell retests of 7256-7264 toward 7236 and 7223. No longs below 7258.</p><span class="k" style="color:var(--pivot)">Off (I)</span><p>Below 7221 stand aside until a retest of 7213-7222 fails then short toward 7180 with breaks graded over fades.</p></div></div></section>
+      <section class="panel"><div><h2>Setups</h2><p class="sub">Grades follow the VATS checklist (source agreement and gamma fit). R from the zone middle. A+ on touch from 10:00; others need two 5-minute closes in or beyond the zone. Limit orders inside the zone only.</p></div>
+        <div class="setups"><div class="setup" style="--c: var(--long)"><div class="grade">A<small>LONG</small></div><div><h3>VAH call wall breakout long</h3><p class="why">Acceptance above the 7314 $918M call wall, settle and 7320 VAH turns 7300 into accepted value, and XF negative gamma favors the break toward 7339 and 7363.</p><div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7313–7321</b><b>7304</b><b>7339 · 7362</b><b>1.7 / 3.5</b></div></div></div><div class="setup" style="--c: var(--short)"><div class="grade">B<small>SHORT</small></div><div><h3>POC/HVL breakdown short</h3><p class="why">Losing the 7286 POC, max pain and IB high puts price under the 7295 Tanuki HVL where dealers go short gamma, but it is against the long bias.</p><div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7282–7290</b><b>7299</b><b>7265 · 7245</b><b>1.6 / 3.2</b></div></div></div><div class="setup" style="--c: var(--short)"><div class="grade">B<small>SHORT</small></div><div><h3>VAL breakdown short</h3><p class="why">Acceptance below Fri VAL and the 7264 $836M wall flips the bias at CHANGE and targets the 7223 buying tail and 7213 wall.</p><div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7256–7264</b><b>7273</b><b>7236 · 7223 · 7213</b><b>1.8 / 2.8 / 3.6</b></div></div></div><div class="setup" style="--c: var(--short)"><div class="grade">B-<small>SHORT</small></div><div><h3>VAH call wall fade short</h3><p class="why">TL and TK see positive gamma and a reinforcing cap at 7314 so a rejection back under 7313 rotates to 7289, but XF projected negative gamma caps it at B-.</p><div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7313–7321</b><b>7330</b><b>7300 · 7289</b><b>1.3 / 2.2</b></div></div></div><div class="setup" style="--c: var(--long)"><div class="grade">B-<small>LONG</small></div><div><h3>VAL ex-wall support long</h3><p class="why">Fri VAL, TK P2 and the 7264 call wall now acting as support mark the balance-center buy, capped at B- by XF negative gamma.</p><div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7258–7266</b><b>7249</b><b>7284 · 7299</b><b>1.7 / 2.8</b></div></div></div><div class="setup" style="--c: var(--short)"><div class="grade">B-<small>SHORT</small></div><div><h3>Overnight high ceiling fade</h3><p class="why">The 7339 call wall, TK cT, Friday&#x27;s 7343 overnight high and TL delta flip are the week&#x27;s main ceiling, fade only on a clear rejection.</p><div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7336–7344</b><b>7353</b><b>7321 · 7313</b><b>1.5 / 2.1</b></div></div></div></div></section>
     </div>
   </div>
-
-  <section class="panel" aria-labelledby="src-h">
-    <div>
-      <h2 id="src-h">What each source says</h2>
-      <p class="sub">Read from the app's source strings (data run at 11:55 AM ET Friday). Nothing here was looked up separately. Tanuki, XF and the profile are fresh. <b>TLADe is stale</b> (updated 10:30, 85 minutes old; its next update is 13:00).</p>
-    </div>
-    <p class="agree">The three gamma sources agree on the ceiling: <b>7310–7314</b> (XF +74.7B, TLADe $894M, Tanuki C1 7310). The pin moved up with price again: at 10:31 the biggest strike was 7264, and now it's 7314. They also agree on the regime: XF is +39.5B at price with a +103B book, TLADe says positive gamma, and Tanuki's spot 7304 is far above HVL 7185, just under cT 7310. The split is in delta and charm: TLADe still shows puts at 73% and charm "price pressure", and XF's CEX is −112.9B. These lean toward a drift lower after 13:00, but TLADe's numbers are from 10:30. Taken together: a pin at 7299–7314 with the IB high 7289 as the floor.</p>
-    <div class="sources">
-      <div class="src" style="--c: var(--gamma)">
-        <h3>TLADe</h3>
-        <div class="asof warn">Updated 10:30 ET (STALE, 85 min) · next update 13:00 · spot 7294.25 delayed</div>
-        <dl>
-          <dt>Regime</dt><dd>Positive gamma ("stability"), 72.6 pts above zero gamma <b>7222</b>. Vol compression, GVI 0.67, VIX 27.3, 0DTE straddle 196.8, EM 160.6. RTH realized 74.8 of 160.6 expected (47% used).</dd>
-          <dt>Delta</dt><dd class="warn">Negative, puts 73% · delta flip 7343 (the ON high) · max pain 7289 · vanna vol support, charm price pressure · charm magnet 7364 · skew positive 0.15</dd>
-          <dt>Walls</dt><dd>Calls 7264 (<b>$913M</b>), 7314 (<b>$894M</b>), 7364 ($760M), 7414 ($473M), 7339 ($289M), 7394 ($254M), 7289 ($195M) · puts 7114 ($497M), 7164 ($462M), 7224 ($237M)</dd>
-          <dt>Grid</dt><dd>7299 magnet (stable) · 7304 resistance (stable) · 7414 resistance (fast) · 7264 support (ex-res, 62% hold) · 7214 support (ex-res) · 7114 support</dd>
-          <dt>Flow</dt><dd>Boundaries tightening: the bracket is compressing around the 7252 anchor (10:15). $200.6M loading above vs $12.2M below, +$721M at 7264. Price has since left the anchor by 50 pts.</dd>
-          <dt>Range</dt><dd>EM 7107–7268 (already exceeded) · VBL 7214 · VBH 7264</dd>
-        </dl>
-      </div>
-      <div class="src" style="--c: var(--info)">
-        <h3>XposureFlow</h3>
-        <div class="asof">11:55 ET (fresh) · Fri 0DTE book · OI from Nov 25 · T+1 own 11:30 · spot 7303</div>
-        <dl>
-          <dt>Regime</dt><dd>GEX positive at spot (+39.5B). The only flip is below, at 7180.75 (too far to be the pivot today). DEX +2.9B, VEX +2.2B, CEX −112.9B.</dd>
-          <dt>Curves</dt><dd>Projected GEX +37B at 7250, +41B at 7275, +40B at 7300, +37B at 7325, +45B at 7350, +71B at 7375. Negative only below 7181. Strongest + 7554.75 (+200B), weakest 7003.75 (−182B).</dd>
-          <dt>T+1</dt><dd>Friday's own book at 11:30: net <b>+103.0B</b> (up from +79.6B at 10:30). Biggest strikes <b>7314 (+74.7B)</b>, 7299 (+18.6B), 7289 (+8.3B), 7304 (+7.3B) · short gamma at 7319 (−8.2B) and 7284 (−7.6B). The 7264 and 7214 pins from 10:30 are gone from the top six.</dd>
-          <dt>Adds</dt><dd>The book shows the pin has moved to 7314 and grown: one strike holds most of the day's gamma. That's why the 7312 fade is graded A and the 7325 break C. The short-gamma strikes bracket the pin (7284 below, 7319 above): a move through either can speed up, which sets the stops.</dd>
-          <dt>Walls</dt><dd>GW1 7214 · GW2 7013.75 · GW3 6988.5 · gVWAP 7147.5 (band 6973–7322)</dd>
-          <dt>Range</dt><dd>0DTE EM 7071–7322 (atm IV 0.33) · monthly 6770–7624 · VP VAH 7299.5, POC 7278.75, VAL 7246.75</dd>
-        </dl>
-      </div>
-      <div class="src" style="--c: var(--pivot)">
-        <h3>TanukiTrade</h3>
-        <div class="asof">Live 11:55 ET (fresh) · Nov 27 expiry, 0 DTE · spot 7303.75</div>
-        <dl>
-          <dt>Regime</dt><dd>Spot 7304 is 119 pts above HVL 7185, inside the transition band (pT 7170 – cT 7310) just under its top: positive gamma.</dd>
-          <dt>Calls</dt><dd>C1 <b>7310</b> (100), C2 7320 (43.2), C3 7300 (40.8), C4 7315 (27.5), C5 7260 (25.3), C6 7325 (21.6), C7 7360 (19.4)</dd>
-          <dt>Puts</dt><dd>P1 <b>7305</b> (−15.5, puts have moved up to price), P2 7280 (−3.1), P3 7160 (−2.2)</dd>
-          <dt>Other</dt><dd>Ab1 7310 · Ab2 7260 · Ab3 7295 · CV/nCV 7310 · PV/nPV 7210 · D+ 7010 · COI 7560 · POI 6510</dd>
-        </dl>
-      </div>
-      <div class="src" style="--c: var(--long)">
-        <h3>Market profile</h3>
-        <div class="asof">TradingView 30-min RTH · Fri A–D closed, E 25 min in (11:55) · Thu Nov 26 (holiday, A–G)</div>
-        <dl>
-          <dt>Today</dt><dd>Gap up, open-drive down in A, B low 7222.75 with a buying tail, then a steady climb: C 7277.5, D 7280.25, E up to 7307.75. Range extension up in C and E above IB high 7288.5. <b>Normal-variation day up</b>, P shape, rotation factor +2. Value 7245–7293, POC 7279, overlapping-higher vs Thursday. The 14-row "tail" 7294–7307.75 is only E so far, not confirmed excess. A's selling tail has been filled.</dd>
-          <dt>Day</dt><dd>Thu: neutral, extension at the low · range 23.75 · D shape · closed 7234.5, below value</dd>
-          <dt>Value</dt><dd>Thu VAH 7253 · POC 7245 · VAL 7241 · Tue 7180–7226 (POC 7194) · Mon 7240–7282 (POC 7260)</dd>
-          <dt>Overnight</dt><dd>7236.5–7343 · long · 100% above the settle · POC 7319 · 448% of Thursday's range. A liquidated it. Price is now back near the overnight POC area, with the overnight high 7343 above.</dd>
-          <dt>30 days</dt><dd>Value fell from 7553 to 7041 (Wed), then the short-covering rally Dalton asked for: Wed 7214, Mon-value retest today, now value at 7245–7293. That's above Monday's POC 7260. This is the first session since the break with value fully above the prior two days.</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel rules" aria-label="Rules">
-    <div>
-      <h3>Right now (11:55)</h3>
-      <ul>
-        <li>Price 7303.75 is in the no-trade middle (7294–7308), between the 7299 magnet and the 7314 wall. Wait for 7309–7316 to sell or 7285–7293 to buy.</li>
-        <li>E closes at 12:00. A close above 7288.5 is the second close outside the IB (C was the first). Range extension is then accepted.</li>
-        <li>TLADe is stale (10:30). Its 13:00 update comes after the options settle, so treat its walls as an hour old.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>During the session</h3>
-      <ul>
-        <li>Fast arrival: <b>14+ pts</b> in the 30 minutes before a zone means wait for a 5-minute close back out of it.</li>
-        <li>Two 30-minute closes below <b>7284</b>: the extension failed. Switch to the 7283 short and stop buying.</li>
-        <li>Below TLADe zero gamma 7222, no support longs on the first touch. Below Tanuki's HVL 7185, no longs until it is reclaimed.</li>
-        <li>Skip the middles: <b>7294–7308</b> and <b>7271–7278</b>.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Volatility</h3>
-      <ul>
-        <li>Every source is in positive gamma (XF +39.5B at price, book +103B; TLADe "stability"), so expect a pin. The short-gamma strikes are 7284 (−7.6B) and 7319 (−8.2B).</li>
-        <li>Pins: <b>7314</b> (XF +74.7B, TLADe $894M, Tanuki C1 7310), <b>7299</b> (XF +18.6B, TLADe magnet, Tanuki C3), <b>7289</b> (max pain, IB high, XF +8.3B).</li>
-        <li>Half day: options settle at 13:00 and the pin pulls hardest now. After 13:00 the gamma is gone; the last 15 minutes can move freely.</li>
-      </ul>
-    </div>
-  </section>
-
+  <section class="panel"><div><h2>What each source says</h2><p class="sub">TL and TK read positive gamma above 7295 while XF projects negative gamma from 7180 to 7500, so all agree 7286-7295 is the flip band and 7313 is the key wall but disagree on whether its edges fade or break.</p></div><div class="sources"><div class="src" style="--c: var(--gamma)"><h3>TLADe</h3><p style="margin:0;font-size:13px">Positive gamma with the $918M call wall at 7314 and $836M wall at 7264 below, flow says the cap is reinforcing and the floor eroding.</p></div><div class="src" style="--c: var(--info)"><h3>XposureFlow</h3><p style="margin:0;font-size:13px">Projected GEX is negative (-34.3) between flips at 7180 and 7501, which favors breaks over fades across the whole current range.</p></div><div class="src" style="--c: var(--pivot)"><h3>TanukiTrade</h3><p style="margin:0;font-size:13px">HVL at 7295 with spot above it, Ab1 at 7312.75 and cT at 7339.5 frame a long-gamma pocket between 7295 and 7340.</p></div><div class="src" style="--c: var(--long)"><h3>Market profile</h3><p style="margin:0;font-size:13px">Friday was a neutral-up D-shape with value migrating higher to 7260-7320, POC 7284 and a buying tail at 7223, price sits near the 7310.5 settle.</p></div></div></section>
+  <section class="panel rules"><div><h3>Rules</h3><ul><li>Half size on every fade because XF projects negative gamma and edges may not hold.</li><li>Breakout long needs two 5m closes above 7321, then limit buy inside 7313-7321.</li><li>No new entries in 7293-7309 or 7268-7280.</li><li>Move stop to breakeven at T1 and take partials into the next wall.</li><li>Month-end Monday and JOLTS Tuesday: cut size into the 15:00-16:00 close.</li></ul></div><div><h3>VATS checks this run</h3><ul><li>None this run.</li></ul></div><div><h3>Review</h3><ul><li>Friday&#x27;s long bias above 7289 worked as price rallied from the 7222.75 low to 7320.75 and settled 7310.5 inside the 7312 wall fade zone without reaching its 7327 stop.</li></ul></div></section>
   
 <section id="vats-plan" style="max-width:1200px;margin:24px auto;padding:16px;border:1px solid #2a3a2e;
   border-radius:8px;background:#0a160d;color:#3dff7a;font:13px/1.5 Consolas,ui-monospace,monospace">
@@ -325,113 +122,44 @@ footer a { color: var(--info); }
       .then(()=>{this.textContent='Copied'; setTimeout(()=>this.textContent='Copy',1500)})"
       style="background:#3dff7a;color:#050c07;border:0;border-radius:4px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer">Copy</button>
   </div>
-  <pre id="vats-plan-text" style="margin:0;white-space:pre-wrap;word-break:break-all;user-select:all">D,2026-11-27;P,VAH,7253;P,VAL,7241;P,POC,7245;P,PLOW,7232.5;P,PIVOT,7289;P,CHANGE,7232.5;P,INVAL,7222;P,SETTLE,7234.5;P,ZG,7222;P,NARROWIB,40;P,FAST,14;P,BIAS,1;P,ONH,7343;P,ONL,7236.5;P,ONPCT,0;P,PIN1,7314;P,PIN2,7299;P,PIN3,7289;L,ON high 7343 / TL delta flip 7343,7343,2;L,XF 0DTE EM high 7322 / TK C2 7320 / XF 7319 -8.2B,7321,2;L,PIN TL call wall 7314 $894M / XF 7314 +74.7B / TK C1 cT Ab1 7310 / TK C4 7315,7312,4;L,E high 7307.75 / TL 7304 POT RES / XF 7304 +7.3B / TK P1 7305,7305,2;L,PIN TL magnet 7299 / XF 7299 +18.6B / XF VP POC 7299.5 / TK C3 7300 Ab3 7295,7299,3;L,PIVOT IB high 7288.5 / TL max pain 7289 $195M / XF 7289 +8.3B / ON mid 7290,7289,4;L,XF 7284 -7.6B / D high 7284 / TK P2 7280 / today POC 7279,7281,2;L,TL call wall 7264 $913M now support / VBH / D low 7268 / TK C5 Ab2 7260,7265,3;L,Thu VAH 7253 / C low 7253.75 / TL anchor 7252,7253,2;L,Thu POC 7245 / today VAL 7245 / XF VP VAL 7247,7245,2;L,CHANGE Thu low 7232.5 / settle 7234.5 / ON low 7236.5,7233,3;L,INVAL TL ZG 7222 / today low 7222.75 / TL put 7224 $237M,7222,3;L,TL VBL 7214 / XF GW1 7214 / TK PV 7210,7214,2;L,TK HVL 7185 / XF GEX flip 7181,7183,3;W,7264,0.913;W,7314,0.894;W,7364,0.760;W,7114,0.497;W,7414,0.473;W,7164,0.462;W,7339,0.289;W,7394,0.254;W,7224,0.237;W,7289,0.195;N,No-trade: magnet to wall middle,7294,7308;N,No-trade: D balance middle,7271,7278;S,7312 call wall pin fade,S,7309,7316,7327,7300,7289,7280,A,X;S,7289 IB high and max pain retest long,L,7285,7293,7276,7300,7312,,A,X;S,7266 ex-wall support retest long,L,7262,7270,7253,7280,7289,,B,XC;S,7283 failed extension short,S,7280,7287,7297,7266,7254,,B-,X;S,7325 wall breakout long,L,7322,7328,7312,7343,7364,,C,X;T,A,Below 7232.5 Thu low: the whole rally failed. No longs until a second test of 7222 ZG. Two 30m closes below 7222: sell for 7185;T,B,Back above 7232.5 on two 30m closes from below: buy 7262-7270 retests of the old 7264 wall for 7280 then 7289;T,C,Inside Thu value 7232.5-7253: the E extension failed hard. Rotate around Thu POC 7245. Half size. Buy 7222 only on a second test;T,X,Above 7253 (now 7303): NV up after failed OD. Buy 7285-7293 IBH retests for 7300 then 7312. Fade 7309-7316 first test. Skip 7294-7308;T,W,Two 30m closes below 7232.5 Thu low: bull case weakening. No longs above 7241. Sell 7245-7253 retests for 7233 then 7224;T,I,Two 30m closes below 7222 TL ZG and today low: bull case off. Sell 7224-7232 retests for 7214 then 7185;T,PRE,11:55 Fri: failed OD at 7222.75 ZG then NV up through IBH 7288.5 to 7307.75. Pin 7314 XF +74.7B TL $894M. Settle 13:00. TLADe 10:30 stale</pre>
+  <pre id="vats-plan-text" style="margin:0;white-space:pre-wrap;word-break:break-all;user-select:all">D,2026-11-30;P,VAH,7320;P,VAL,7260;P,POC,7284;P,PLOW,7222.75;P,PIVOT,7289;P,CHANGE,7258;P,INVAL,7221;P,SETTLE,7310.5;P,ZG,6838;P,NARROWIB,40;P,FAST,14;P,BIAS,1;L,XF GW2 / TL charm magnet / TL pot res,7416.5,2;L,TK C4 / TK Ab2 / TK CV,7408.25,1;L,TL call wall 7394 $126M,7394,1;L,TK C5,7385,1;L,TL call wall 7364 $440M / TK Ab3 / TL pot res,7363,2;L,XF GW1,7353.75,2;L,TK C1,7345,2;L,Fri ON high / TL delta flip,7343,3;L,TL call wall 7339 $156M / TK cT,7339.5,2;L,TK C3 / TK P3,7332.5,1;L,Fri VAH / Fri high,7320.5,1;L,TL call wall 7314 $918M / TK Ab1 / Fri settle / TL pot res,7312.75,4;L,TL pot magnet,7299,1;L,TK P1 / TK HVL / XF GW3 / TK pT,7294.75,3;L,Fri POC / TK C2 / TL max pain / Fri IB high,7286.25,3;L,TL EMH,7268,1;L,TL call wall 7264 $836M / TK P2 / Fri VAL / TL pot supp (ex-res),7262,4;L,TL flow anchor,7252,2;L,Fri low / Fri IB low / Fri buying tail,7222.75,1;L,TK D+ / TL call wall 7214 $429M / TL pot supp (ex-res),7212.5,2;L,XF gex zero / XF projected gex flip,7179.75,1;L,TK P5,7160,1;L,Nov 20 low,6898,2;W,7314,0.918;W,7264,0.836;W,7364,0.440;W,7214,0.429;W,7114,0.210;W,7339,0.156;W,7394,0.126;N,No-trade: HVL to wall chop,7293,7309;N,No-trade: balance middle,7268,7280;S,VAH call wall breakout long,L,7313,7321,7304,7339,7362,,A,X;S,POC/HVL breakdown short,S,7282,7290,7299,7265,7245,,B,C;S,VAL breakdown short,S,7256,7264,7273,7236,7223,7213,B,W;S,VAH call wall fade short,S,7313,7321,7330,7300,7289,,B-,C;S,VAL ex-wall support long,L,7258,7266,7249,7284,7299,,B-,CB;S,Overnight high ceiling fade,S,7336,7344,7353,7321,7313,,B-,X;T,A,Below 7222 the long thesis is dead. Only sell failed retests of 7213-7222 toward 7180 then 7160.;T,B,Back above 7222 after A: wait for two 5m closes above 7230 then buy toward 7258 and 7286 with a stop under the low.;T,C,Inside 7260-7320 fade the edges at reduced size. Skip 7293-7309. Short only after two 5m closes below 7282.;T,X,Above 7321 on two 5m closes buy pullbacks into 7313-7321 for 7339 then 7362. Fade 7336-7344 only on clear rejection.;T,W,Two 30m closes below 7258 flip bias short. Sell retests of 7256-7264 toward 7236 and 7223. No longs below 7258.;T,I,Below 7221 stand aside until a retest of 7213-7222 fails then short toward 7180 with breaks graded over fades.;T,PRE,No trades before 10:00 ET. Month-end session so expect rebalancing flows late. Mark 7289 pivot and the 7313-7321 wall zone.</pre>
   <div style="margin-top:8px;color:#1f9e4a">Paste into the Scenario Map indicator's "Plan string" input.</div>
 </section>
-<footer>
-    <div>Sources: the ES Level Updater's strings, data run Fri Nov 27 11:55 AM ET. TL1: TLADe terminal, updated 10:30 (stale, spot delayed). TK1: TanukiTrade key levels, live 11:55. XF1: XposureFlow summary, OI Nov 25, Fri book 11:55, T+1 own 11:30. MP1: TradingView 30-minute RTH profiles for Nov 26 and Fri Nov 27 (A–D closed, E in progress), plus the last 30 sessions. Weekly context: Dalton video of Nov 22. Replaces the 10:31 AM plan.</div>
-    <div>Grades count agreeing signals; they are not measured win rates. Educational analysis, not personalized financial advice.</div>
-  </footer>
+<footer><div>Built from the VATS data run. Grades count agreeing sources; they are not measured win rates. Educational analysis, not personalized financial advice.</div></footer>
 </div>
-
 <script>
+const D = {"levels": [{"p": 7212.5, "n": "TK D+ / TL call wall 7214 $429M / TL pot supp (ex-res)", "w": 2}, {"p": 7222.75, "n": "Fri low / Fri IB low / Fri buying tail", "w": 1}, {"p": 7262.0, "n": "TL call wall 7264 $836M / TK P2 / Fri VAL", "w": 4}, {"p": 7268.0, "n": "TL EMH", "w": 1}, {"p": 7286.25, "n": "Fri POC / TK C2 / TL max pain", "w": 3}, {"p": 7294.75, "n": "TK P1 / TK HVL / XF GW3", "w": 3}, {"p": 7299.0, "n": "TL pot magnet", "w": 1}, {"p": 7312.75, "n": "TL call wall 7314 $918M / TK Ab1 / Fri settle", "w": 4}, {"p": 7320.5, "n": "Fri VAH / Fri high", "w": 1}, {"p": 7332.5, "n": "TK C3 / TK P3", "w": 1}, {"p": 7339.5, "n": "TL call wall 7339 $156M / TK cT", "w": 2}, {"p": 7345.0, "n": "TK C1", "w": 2}, {"p": 7353.75, "n": "XF GW1", "w": 2}, {"p": 7363.0, "n": "TL call wall 7364 $440M / TK Ab3 / TL pot res", "w": 2}, {"p": 7385.0, "n": "TK C5", "w": 1}, {"p": 7394.0, "n": "TL call wall 7394 $126M", "w": 1}, {"p": 7408.25, "n": "TK C4 / TK Ab2 / TK CV", "w": 1}, {"p": 7416.5, "n": "XF GW2 / TL charm magnet / TL pot res", "w": 2}], "walls": [[7394.0, 0.126], [7364.0, 0.44], [7339.0, 0.156], [7314.0, 0.918], [7264.0, 0.836], [7214.0, 0.429], [7114.0, 0.21]], "setups": [{"lo": 7313.0, "hi": 7321.0, "side": "L", "label": "A \u25b2 VAH call wall bre \u00b7 stop 7304"}, {"lo": 7282.0, "hi": 7290.0, "side": "S", "label": "B \u25bc POC/HVL breakdown \u00b7 stop 7299"}, {"lo": 7256.0, "hi": 7264.0, "side": "S", "label": "B \u25bc VAL breakdown sho \u00b7 stop 7273"}, {"lo": 7313.0, "hi": 7321.0, "side": "S", "label": "B- \u25bc VAH call wall fad \u00b7 stop 7330"}, {"lo": 7258.0, "hi": 7266.0, "side": "L", "label": "B- \u25b2 VAL ex-wall suppo \u00b7 stop 7249"}, {"lo": 7336.0, "hi": 7344.0, "side": "S", "label": "B- \u25bc Overnight high ce \u00b7 stop 7353"}], "no_trade": [[7293.0, 7309.0], [7268.0, 7280.0]], "pivot": 7289.0, "change": 7258.0, "inval": 7221.0, "spot": 7304.0, "bias": 1};
+
 (function () {
-  const svg = document.getElementById('ladder');
-  const NS = 'http://www.w3.org/2000/svg';
-  const TOP = 30, HI = 7350, LO = 7200, K = 5.0;
-  const y = p => TOP + (HI - p) * K;
+  const svg = document.getElementById('ladder'), NS = 'http://www.w3.org/2000/svg';
+  const ps = [].concat(D.levels.map(l => l.p), D.setups.flatMap(s => [s.lo, s.hi]), [D.pivot, D.change, D.inval]).filter(x => x != null);
+  const HI = Math.ceil((Math.max(...ps) + 10) / 25) * 25, LO = Math.floor((Math.min(...ps) - 10) / 25) * 25;
+  const TOP = 30, H = 840, K = H / (HI - LO), y = p => TOP + (HI - p) * K;
+  svg.setAttribute('viewBox', '0 0 680 ' + (TOP + H + 20));
   const AX = 84, WALL_X = 92, WALL_MAX = 108, SET_X = 210, SET_W = 200, LINE_END = 416, LBL_X = 424;
-  function el(tag, attrs, text) {
-    const e = document.createElementNS(NS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (text != null) e.textContent = text;
-    svg.appendChild(e);
-    return e;
-  }
-  const defs = el('defs', {});
-  const pat = document.createElementNS(NS, 'pattern');
-  pat.setAttribute('id', 'hatch'); pat.setAttribute('width', '6'); pat.setAttribute('height', '6');
-  pat.setAttribute('patternUnits', 'userSpaceOnUse'); pat.setAttribute('patternTransform', 'rotate(45)');
-  const pl = document.createElementNS(NS, 'line');
-  pl.setAttribute('x1', '0'); pl.setAttribute('y1', '0'); pl.setAttribute('x2', '0'); pl.setAttribute('y2', '6');
-  pl.setAttribute('style', 'stroke: var(--line-strong); stroke-width: 1.5');
-  pat.appendChild(pl); defs.appendChild(pat);
-
-  for (let p = 7200; p <= 7350; p += 25) {
-    el('line', { x1: AX - 4, x2: AX, y1: y(p), y2: y(p), style: 'stroke: var(--line-strong)' });
-    el('text', { x: AX - 8, y: y(p) + 3.5, 'text-anchor': 'end', style: 'fill: var(--muted); font: 10px var(--mono)' }, p);
-  }
-  el('line', { x1: AX, x2: AX, y1: TOP - 10, y2: y(LO) + 6, style: 'stroke: var(--line-strong); stroke-width: 1.5' });
-  [['TLADE WALLS', WALL_X], ['SETUP ZONES', SET_X], ['LEVELS', LBL_X]].forEach(([t, x]) =>
-    el('text', { x, y: 14, style: 'fill: var(--muted); font: 600 9.5px var(--mono); letter-spacing: .08em' }, t));
-
-  [[7294, 7308], [7271, 7278]].forEach(([a, b]) => {
-    el('rect', { x: WALL_X, y: y(b), width: SET_X + SET_W - WALL_X, height: y(a) - y(b), fill: 'url(#hatch)', style: 'opacity: .55' });
-    el('text', { x: SET_X + SET_W - 4, y: y((a + b) / 2) + 3, 'text-anchor': 'end', style: 'fill: var(--muted); font: 600 9px var(--mono); letter-spacing: .08em' }, 'NO-TRADE');
+  function el(t, a, txt) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+  for (let p = LO; p <= HI; p += 25) { el('text', {x: AX - 8, y: y(p) + 3.5, 'text-anchor': 'end', style: 'fill: var(--muted); font: 10px var(--mono)'}, p); el('line', {x1: AX - 4, x2: AX, y1: y(p), y2: y(p), style: 'stroke: var(--line-strong)'}); }
+  el('line', {x1: AX, x2: AX, y1: TOP - 10, y2: TOP + H, style: 'stroke: var(--line-strong); stroke-width: 1.5'});
+  [['WALLS', WALL_X], ['SETUP ZONES', SET_X], ['LEVELS', LBL_X]].forEach(([t, x]) => el('text', {x, y: 14, style: 'fill: var(--muted); font: 600 9.5px var(--mono); letter-spacing: .08em'}, t));
+  D.no_trade.forEach(([a, b]) => { if (a == null || b == null) return; el('rect', {x: WALL_X, y: y(Math.max(a, b)), width: SET_X + SET_W - WALL_X, height: Math.abs(y(a) - y(b)), style: 'fill: var(--line-strong); opacity: .18'}); });
+  let lastY = -99;
+  D.levels.slice().sort((a, b) => b.p - a.p).forEach(l => {
+    if (l.p < LO || l.p > HI) return;
+    el('line', {x1: AX, x2: LINE_END, y1: y(l.p), y2: y(l.p), style: 'stroke: ' + (l.w >= 3 ? 'var(--fg)' : 'var(--line-strong)') + '; stroke-width: ' + (l.w >= 3 ? 1.4 : 1) + '; opacity: ' + (l.w >= 3 ? .75 : .5)});
+    let ty = y(l.p) + 3.5; if (ty - lastY < 12) ty = lastY + 12; lastY = ty;
+    el('text', {x: LBL_X, y: ty, style: 'fill: var(--fg); font: ' + (l.w >= 3 ? 600 : 400) + ' 11px var(--body)'}, String(l.p) + '  ' + (l.n.length > 36 ? l.n.slice(0, 35) + '…' : l.n));
   });
-
-  const levels = [
-    [7343, 'ON high 7343 · TL delta flip', 2],
-    [7321, 'XF EM top 7322 · TK C2 7320 · XF 7319 −8.2B', 2],
-    [7312, 'PIN · XF +74.7B · TL $894M · TK C1/cT 7310', 3],
-    [7305, 'E high 7307.75 · TL 7304 res · TK P1 7305', 2],
-    [7299, 'PIN · TL magnet · XF +18.6B · TK C3 7300', 3],
-    [7281, 'XF 7284 −7.6B · TK P2 7280 · POC 7279', 2],
-    [7265, 'TL $913M (now support) · VBH · TK C5 7260', 3],
-    [7253, 'Thu VAH · C low 7253.75', 2],
-    [7245, 'Thu POC · today VAL 7245', 2],
-    [7214, 'TL VBL · XF GW1 · TK PV 7210', 2]
-  ];
-  levels.forEach(([p, name, w]) => {
-    el('line', { x1: AX, x2: LINE_END, y1: y(p), y2: y(p),
-      style: `stroke: ${w === 3 ? 'var(--fg)' : 'var(--line-strong)'}; stroke-width: ${w === 3 ? 1.4 : 1}; opacity: ${w === 3 ? .75 : w === 2 ? .7 : .45}` + (w === 1 ? '; stroke-dasharray: 2 3' : '') });
-    const t = el('text', { x: LBL_X, y: y(p) + 3.5, style: 'fill: var(--fg); font: 11px var(--body)' });
-    const a = document.createElementNS(NS, 'tspan');
-    a.setAttribute('style', `font: ${w === 3 ? 600 : 500} 11px var(--mono)`);
-    a.textContent = String(p) + '  ';
-    const b = document.createElementNS(NS, 'tspan');
-    b.setAttribute('style', `fill: ${w === 3 ? 'var(--fg)' : 'var(--muted)'}`);
-    b.textContent = name;
-    t.appendChild(a); t.appendChild(b);
-  });
-  el('text', { x: LBL_X, y: y(7289) + 3.5, style: 'fill: var(--pivot); font: 600 11px var(--mono)' }, '7289  IB high · max pain · XF +8.3B (pivot)');
-  el('text', { x: LBL_X, y: y(7232.5) + 3.5, style: 'fill: var(--pivot); font: 500 11px var(--mono)' }, '7232.5  Thu low/late low · settle (change)');
-  el('text', { x: LBL_X, y: y(7222) + 3.5, style: 'fill: var(--pivot); font: 600 11px var(--mono)' }, '7222  TL ZG · today low (inval)');
-
-  const walls = [[7339, .289], [7314, .894], [7289, .195], [7264, .913], [7224, .237]];
-  walls.forEach(([p, w]) => el('rect', { x: WALL_X, y: y(p) - 3.5, width: Math.max(4, WALL_MAX * w / .913), height: 7, rx: 2, style: 'fill: var(--gamma); opacity: .85' }));
-
-  const setups = [
-    [7322, 7328, 'long', .14, 'C ▲ 7325 break · stop 7312'],
-    [7309, 7316, 'short', .36, 'A ▼ 7312 pin fade · stop 7327'],
-    [7285, 7293, 'long', .36, 'A ▲ 7289 IBH retest · stop 7276'],
-    [7280, 7287, 'short', .18, 'B− ▼ 7283 failed ext · stop 7297'],
-    [7262, 7270, 'long', .26, 'B ▲ 7266 ex-wall · stop 7253']
-  ];
-  setups.forEach(([lo, hi, dir, op, label]) => {
-    const c = dir === 'long' ? 'var(--long)' : 'var(--short)';
-    el('rect', { x: SET_X, y: y(hi), width: SET_W, height: y(lo) - y(hi), rx: 2, style: `fill: ${c}; fill-opacity: ${op}; stroke: ${c}; stroke-width: 1` });
-    el('text', { x: SET_X + 6, y: y((lo + hi) / 2) + 3.5, style: `fill: ${c}; font: 600 10.5px var(--body)` }, label);
-  });
-
-  function special(p, color, dash, pill, width, dy) {
-    el('line', { x1: AX, x2: LINE_END, y1: y(p), y2: y(p), style: `stroke: ${color}; stroke-width: ${width}` + (dash ? '; stroke-dasharray: 6 4' : '') });
-    el('rect', { x: 2, y: y(p) - 8 + dy, width: 74, height: 16, rx: 3, style: `fill: ${color}` });
-    el('text', { x: 39, y: y(p) + 3.5 + dy, 'text-anchor': 'middle', style: 'fill: var(--pill-ink); font: 600 9.5px var(--mono); letter-spacing: .03em' }, pill);
-  }
-  special(7289, 'var(--pivot)', false, 'PIVOT 7289', 2, 0);
-  special(7232.5, 'var(--pivot)', true, 'CHANGE 7232½', 1.5, 0);
-  special(7222, 'var(--pivot)', true, 'INVAL 7222', 2, 0);
-
-  const LP = 7303.75;
-  el('line', { x1: AX, x2: LINE_END, y1: y(LP), y2: y(LP), style: 'stroke: var(--info); stroke-width: 1.2; stroke-dasharray: 1 3' });
-  el('rect', { x: 2, y: y(LP) - 8, width: 74, height: 16, rx: 3, style: 'fill: var(--info)' });
-  el('text', { x: 39, y: y(LP) + 3.5, 'text-anchor': 'middle', style: 'fill: var(--pill-ink); font: 600 9.5px var(--mono)' }, 'LAST 7303¾');
-  el('path', { d: `M ${AX - 1} ${y(LP) - 5} L ${AX + 7} ${y(LP)} L ${AX - 1} ${y(LP) + 5} Z`, style: 'fill: var(--info)' });
-
-  const shade = el('rect', { x: AX + 1, y: TOP - 10, width: 4, height: y(7232.5) - TOP + 10, style: 'fill: var(--long); opacity: .5' });
-  el('rect', { x: AX + 1, y: y(7232.5), width: 4, height: y(7222) - y(7232.5), style: 'fill: var(--pivot); opacity: .45' });
-  el('rect', { x: AX + 1, y: y(7222), width: 4, height: y(LO) + 6 - y(7222), style: 'fill: var(--short); opacity: .45' });
-  svg.insertBefore(shade, svg.children[1]);
+  const wmax = Math.max(0.001, ...D.walls.map(w => w[1]));
+  D.walls.forEach(([p, b]) => { if (p >= LO && p <= HI) el('rect', {x: WALL_X, y: y(p) - 3.5, width: WALL_MAX * b / wmax, height: 7, rx: 2, style: 'fill: var(--gamma); opacity: .85'}); });
+  [[D.inval, 'INVAL', true], [D.change, 'CHANGE', true], [D.pivot, 'PIVOT', false]].forEach(([p, n, dash]) => { if (p == null) return;
+    el('line', {x1: AX, x2: LINE_END, y1: y(p), y2: y(p), style: 'stroke: var(--pivot); stroke-width: 2' + (dash ? '; stroke-dasharray: 6 4' : '')});
+    el('rect', {x: 2, y: y(p) - 8, width: 74, height: 16, rx: 3, style: 'fill: var(--pivot)'});
+    el('text', {x: 39, y: y(p) + 3.5, 'text-anchor': 'middle', style: 'fill: var(--pill-ink); font: 600 9.5px var(--mono)'}, n + ' ' + p); });
+  D.setups.forEach(s => { const c = s.side === 'S' ? 'var(--short)' : 'var(--long)';
+    el('rect', {x: SET_X, y: y(s.hi), width: SET_W, height: Math.max(4, y(s.lo) - y(s.hi)), rx: 2, style: 'fill: var(--panel)'});
+    el('rect', {x: SET_X, y: y(s.hi), width: SET_W, height: Math.max(4, y(s.lo) - y(s.hi)), rx: 2, style: 'fill: ' + c + '; fill-opacity: .3; stroke: ' + c});
+    el('text', {x: SET_X + 6, y: y((s.lo + s.hi) / 2) + 3.5, style: 'fill: ' + c + '; font: 600 10.5px var(--body)'}, s.label); });
+  if (D.spot != null && D.spot >= LO && D.spot <= HI) { el('path', {d: 'M ' + (AX - 1) + ' ' + (y(D.spot) - 5) + ' L ' + (AX + 7) + ' ' + y(D.spot) + ' L ' + (AX - 1) + ' ' + (y(D.spot) + 5) + ' Z', style: 'fill: var(--info)'}); }
 })();
-</script>
+
+</script></body></html>
