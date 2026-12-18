@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ES Dec 21 Playbook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one trading-desk sheet, same as the Nov 20 Playbook. Left: to-scale price ladder. Right: decision flow at the open and setup cards. Then: what each source says. Bottom: rules strip. */
+:root {
+  --bg: #eef1f5; --panel: #ffffff; --panel-2: #f6f8fb; --fg: #16202c; --muted: #5a6778;
+  --line: #d6dde6; --line-strong: #9aa7b6; --short: #c7362f; --long: #16834d; --gamma: #6c46d6;
+  --pivot: #b26d0c; --info: #2470b8; --pill-ink: #ffffff;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d141d; --panel: #141d29; --panel-2: #18232f; --fg: #e1e7ee; --muted: #8b99aa;
+    --line: #253243; --line-strong: #4b5b6e; --short: #f2645c; --long: #45c486; --gamma: #a98cff;
+    --pivot: #eba845; --info: #62aef5; --pill-ink: #0d141d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d141d; --panel: #141d29; --panel-2: #18232f; --fg: #e1e7ee; --muted: #8b99aa;
+  --line: #253243; --line-strong: #4b5b6e; --short: #f2645c; --long: #45c486; --gamma: #a98cff;
+  --pivot: #eba845; --info: #62aef5; --pill-ink: #0d141d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 40px;
+}
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px; }
+header { display: grid; gap: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.dry { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--pivot); color: var(--pivot); justify-self: start; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 56px); line-height: .95; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h1 .dn { color: var(--short); }
+.thesis { font-size: 16px; max-width: 72ch; margin: 0; }
+.thesis b { font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.chip span { color: var(--muted); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+.chip.short b { color: var(--short); } .chip.pivot b { color: var(--pivot); } .chip.gamma b { color: var(--gamma); } .chip.long b { color: var(--long); }
+h2 { font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: .02em; margin: 0; text-transform: uppercase; }
+.sub { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
+.main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 960px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.ladder-scroll { overflow-x: auto; }
+#ladder { width: 100%; min-width: 600px; height: auto; display: block; }
+#ladder text { font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+.flow { display: grid; gap: 10px; }
+.open-node { justify-self: start; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 6px; background: var(--fg); color: var(--bg); }
+.branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .branches { grid-template-columns: minmax(0, 1fr); } }
+.br { border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 8px; padding: 10px 12px; background: var(--panel-2); display: grid; gap: 6px; align-content: start; min-width: 0; }
+.br .when { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.br .name { font-family: var(--display); font-size: 21px; font-weight: 700; line-height: 1; color: var(--c); }
+.br p { margin: 0; font-size: 13px; }
+.br .live { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.tag { display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--c); color: var(--pill-ink); letter-spacing: .04em; vertical-align: 2px; }
+.followon { border: 1px dashed var(--line-strong); border-radius: 8px; padding: 10px 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
+.followon .k { font-family: var(--display); font-weight: 700; font-size: 19px; }
+.followon p { margin: 0; font-size: 13px; }
+.setups { display: grid; gap: 8px; }
+.setup { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
+.grade { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1; color: var(--c); text-align: center; padding-top: 2px; }
+.grade small { display: block; font-family: var(--mono); font-size: 9.5px; font-weight: 600; letter-spacing: .08em; margin-top: 4px; }
+.setup h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.setup .why { margin: 2px 0 6px; font-size: 12.5px; color: var(--muted); }
+.nums { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 2px 18px; font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.nums span { color: var(--muted); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 480px) { .nums { grid-template-columns: repeat(2, auto); } }
+.agree { margin: 0; font-size: 14px; }
+.agree b { font-family: var(--mono); font-weight: 600; font-size: 13px; }
+.sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+.src { border: 1px solid var(--line); border-left: 3px solid var(--c, var(--gamma)); border-radius: 8px; padding: 10px 12px; background: var(--panel-2); display: grid; gap: 6px; align-content: start; min-width: 0; }
+.src h3 { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: .02em; }
+.src .asof { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.src dl { margin: 0; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 3px 10px; font-size: 12.5px; }
+.src dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 1px; }
+.src dd { margin: 0; font-variant-numeric: tabular-nums; }
+.src .warn { color: var(--pivot); font-weight: 600; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .rules { grid-template-columns: minmax(0, 1fr); } }
+.rules h3 { font-family: var(--display); font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 6px; }
+.rules ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13.5px; }
+.rules b { font-family: var(--mono); font-weight: 600; font-size: 12.5px; }
+footer { color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
+footer a { color: var(--info); }
+</style>
+</head><body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">ES1! · Mon Dec 21, 2026 · built Fri Dec 18 16:01 ET by VATS from TLADe, TanukiTrade, XposureFlow and the 30-minute profile</div>
+    <h1>ES Dec 21 Playbook: <span class="">Buy dips above 7316 in positive gamma</span></h1>
+    <p class="thesis">Value migrated higher for a second day (M7) and Friday closed near its high at 7374.75, well above the 7205 line that last week&#x27;s Dalton context (M15) said would make the bearish read wrong, while all three gamma sources are positive (D1, D7). The plan buys pullbacks into the 7312-7322 IB high and P1 cluster above Friday VAL, fades the 7387-7395 call wall, and flips the bias on two 30-minute closes below VAL 7306.</p>
+    <div class="chips"><div class="chip "><span>Settle</span><b>7374.75</b></div><div class="chip "><span>Prior value</span><b>7306–7382</b><span>POC 7360</span></div><div class="chip pivot"><span>Pivot</span><b>7316</b></div><div class="chip pivot"><span>Change</span><b>7306.25</b></div><div class="chip short"><span>Invalidation</span><b>7291.5</b></div><div class="chip gamma"><span>Zero gamma</span><b>7255</b></div></div>
+  </header>
+  <div class="main">
+    <section class="panel"><div><h2>Level ladder</h2><p class="sub">Merged levels near price (line weight = how many sources agree), setup zones, no-trade zones, and the pivot, change and invalidation lines.</p></div>
+      <div class="ladder-scroll"><svg id="ladder" viewBox="0 0 680 900" role="img" aria-label="ES price ladder"></svg></div></section>
+    <div style="display:grid; gap:20px; min-width:0">
+      <section class="panel"><div><h2>Where does it trade?</h2><p class="sub">Scenarios switch on 30-minute closes. No trades before 10:00.</p></div>
+        <div class="flow"><div class="open-node">Open inside Friday value near the 7360 POC. No trades before 10:00. Wait for a pullback into 7312-7322 or a test of 7387-7395.</div><div class="branches"><div class="br" style="--c: var(--short)"><div class="when">below 7242.25 (prior low)</div><div class="name">A · Below range</div><p>Below Friday low 7242 and TLADe zero gamma 7255 the bull plan is void. No longs on first touch. Wait for a new plan.</p></div><div class="br" style="--c: var(--info)"><div class="when">inside prior range</div><div class="name">C · Inside</div><p>Inside Friday range buy pullbacks to 7312-7322 then 7344-7352 after 10:00. Skip the 7356-7366 POC pin. Targets 7358 then 7373 then 7383.</p></div><div class="br" style="--c: var(--pivot)"><div class="when">above 7382 (prior VAH)</div><div class="name">X · Above value</div><p>Above 7382 on two 30m closes do not chase longs. Fade 7387-7395 on rejection back under 7383 and fade 7409-7417 next.</p></div></div><div class="followon"><span class="k" style="color:var(--long)">A → B</span><p>Back above 7242 after A is a failed break lower. Use only the K7 key level plays at 7255 and 7267 until price reclaims 7306.</p><span class="k" style="color:var(--pivot)">Change (W)</span><p>Two 30m closes below Friday VAL 7306 flip the bias short. Stop new longs and sell failed bounces under 7306 toward 7294 then 7267.</p><span class="k" style="color:var(--pivot)">Off (I)</span><p>Below 7291.5 the plan is invalidated. Stand aside until the next plan. Above TLADe zero gamma 7255 dealers still buy dips.</p></div></div></section>
+      <section class="panel"><div><h2>Setups</h2><p class="sub">Grades follow the VATS checklist (source agreement and gamma fit). R from the zone middle. A+ on touch from 10:00; others need two 5-minute closes in or beyond the zone. Limit orders inside the zone only.</p></div>
+        <div class="setups"><div class="setup" style="--c: var(--long)"><div class="grade">A+<small>LONG</small></div><div><h3>Fri IB high / TK Ab3 / TK P1 / XF GW1 pullback long</h3><p class="why">Two gamma sources (TK Ab3 and P1, XF GW1) sit on Friday&#x27;s IB high just above Friday VAL in positive gamma, where dealers buy dips. <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">Basis: D1 D3 D5 D8 H1 H2 K4 K6 M1 M2</span></p><div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7312–7322</b><b>7305.5</b><b>7347.25 · 7357.5 · 7381.25</b><b>2.6 / 3.5 / 5.6</b></div></div></div><div class="setup" style="--c: var(--long)"><div class="grade">B<small>LONG</small></div><div><h3>XF GW2 / TL 7349 wall pullback long</h3><p class="why">A shallow pullback into XF GW2 and the TLADe 7349 strike in positive projected GEX is a dip-buy reaction zone with the bias, below the POC pin. <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">Basis: D1 D5 D6 H1 H2 K4 K6</span></p><div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7344–7352</b><b>7320.75</b><b>7357.5 · 7372.25 · 7381.25</b><b>0.3 / 0.9 / 1.2</b></div></div></div><div class="setup" style="--c: var(--short)"><div class="grade">B<small>SHORT</small></div><div><h3>TL 7394 call wall / TK P2 / Fri high fade</h3><p class="why">The largest call wall on the board sits just above Friday&#x27;s high and selling tail, and positive gamma favors fading walls (TLADe structure is from Friday 13:00, stale). <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">Basis: D1 D3 D10 H1 H2 K4 K6 M8</span></p><div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7387–7395</b><b>7403.25</b><b>7383.75 · 7373.75 · 7364.75</b><b>0.6 / 1.4 / 2.1</b></div></div></div><div class="setup" style="--c: var(--short)"><div class="grade">B<small>SHORT</small></div><div><h3>XF 7412 / TK C5 / TK Ab2 fade</h3><p class="why">If the 7394 wall gives way, XF&#x27;s 7412 strike with Tanuki C5 and Ab2 is the next reaction zone to fade in positive gamma. <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">Basis: D1 D5 D8 H1 H2 K4 K6</span></p><div class="nums"><span>Entry</span><span>Stop</span><span>Targets</span><span>R</span><b>7409–7417</b><b>7419.75</b><b>7403.25 · 7393.5 · 7383.75</b><b>1.4 / 2.9 / 4.3</b></div></div></div></div></section>
+      <section class="panel"><div><h2>Key level plays (v2)</h2><p class="sub">Levels with no setup. Fade in positive gamma, break in negative gamma (D1); stop 3 ticks past the next reference level (K4, Dalton MoM p.275); target 3 ticks in front of the next one (K6, MoM p.144). From 10:00, limit entries at the level (K1, K3). Reference plays, not graded or traded by the strategy.</p></div>
+        <div class="setups"><div class="setup" style="--c: var(--short)"><div class="grade">FADE<small>SHORT</small></div><div><h3>7364 TK C1 / XF GW3 / TK Ab1</h3><p class="why">Positive gamma at the level: fade the test (D1).</p><div class="nums"><span>Level</span><span>Stop</span><span>Target</span><span>R</span><b>7364</b><b>7373.75</b><b>7359</b><b>0.5</b></div></div></div><div class="setup" style="--c: var(--long)"><div class="grade">FADE<small>LONG</small></div><div><h3>7358.25 Fri POC / TK C7</h3><p class="why">Positive gamma at the level: fade the test (D1).</p><div class="nums"><span>Level</span><span>Stop</span><span>Target</span><span>R</span><b>7358.25</b><b>7347.25</b><b>7363.25</b><b>0.5</b></div></div></div><div class="setup" style="--c: var(--short)"><div class="grade">FADE<small>SHORT</small></div><div><h3>7373 XF 7372 9.5B / Fri settle</h3><p class="why">Positive gamma at the level: fade the test (D1).</p><div class="nums"><span>Level</span><span>Stop</span><span>Target</span><span>R</span><b>7373</b><b>7382.75</b><b>7364.75</b><b>0.8</b></div></div></div><div class="setup" style="--c: var(--short)"><div class="grade">FADE<small>SHORT</small></div><div><h3>7402.5 TK C3 / TK C2</h3><p class="why">Positive gamma at the level: fade the test (D1).</p><div class="nums"><span>Level</span><span>Stop</span><span>Target</span><span>R</span><b>7402.5</b><b>7414.25</b><b>7393.5</b><b>0.8</b></div></div></div><div class="setup" style="--c: var(--long)"><div class="grade">FADE<small>LONG</small></div><div><h3>7306.25 Fri VAL / TL EMH</h3><p class="why">Positive gamma at the level: fade the test (D1).</p><div class="nums"><span>Level</span><span>Stop</span><span>Target</span><span>R</span><b>7306.25</b><b>7293.25</b><b>7315.25</b><b>0.7</b></div></div></div><div class="setup" style="--c: var(--short)"><div class="grade">FADE<small>SHORT</small></div><div><h3>7425 TK C4</h3><p class="why">Positive gamma at the level: fade the test (D1).</p><div class="nums"><span>Level</span><span>Stop</span><span>Target</span><span>R</span><b>7425</b><b>7465.75</b><b>7419.75</b><b>0.1</b></div></div></div><div class="setup" style="--c: var(--long)"><div class="grade">FADE<small>LONG</small></div><div><h3>7294 TL call wall 7294 $486M</h3><p class="why">Positive gamma at the level: fade the test (D1).</p><div class="nums"><span>Level</span><span>Stop</span><span>Target</span><span>R</span><b>7294</b><b>7278.25</b><b>7305.25</b><b>0.7</b></div></div></div><div class="setup" style="--c: var(--long)"><div class="grade">FADE<small>LONG</small></div><div><h3>7279 TL VBH</h3><p class="why">Positive gamma at the level: fade the test (D1).</p><div class="nums"><span>Level</span><span>Stop</span><span>Target</span><span>R</span><b>7279</b><b>7266.5</b><b>7293.25</b><b>1.1</b></div></div></div><div class="setup" style="--c: var(--long)"><div class="grade">FADE<small>LONG</small></div><div><h3>7267.25 TL call wall 7269 $1100M / TK D+ / TK C6</h3><p class="why">Positive gamma at the level: fade the test (D1).</p><div class="nums"><span>Level</span><span>Stop</span><span>Target</span><span>R</span><b>7267.25</b><b>7254.25</b><b>7278.25</b><b>0.8</b></div></div></div><div class="setup" style="--c: var(--short)"><div class="grade">FADE<small>SHORT</small></div><div><h3>7465 TK D-</h3><p class="why">Positive gamma at the level: fade the test (D1).</p><div class="nums"><span>Level</span><span>Stop</span><span>Target</span><span>R</span><b>7465</b><b>7475.75</b><b>7425.75</b><b>3.7</b></div></div></div><div class="setup" style="--c: var(--long)"><div class="grade">FADE<small>LONG</small></div><div><h3>7255 TL zero gamma</h3><p class="why">Positive gamma at the level: fade the test (D1).</p><div class="nums"><span>Level</span><span>Stop</span><span>Target</span><span>R</span><b>7255</b><b>7241.5</b><b>7266.5</b><b>0.9</b></div></div></div><div class="setup" style="--c: var(--long)"><div class="grade">FADE<small>LONG</small></div><div><h3>7242.25 Fri low / Fri IB low / Fri buying tail</h3><p class="why">Positive gamma at the level: fade the test (D1).</p><div class="nums"><span>Level</span><span>Stop</span><span>Target</span><span>R</span><b>7242.25</b><b>7218.25</b><b>7254.25</b><b>0.5</b></div></div></div></div></section>
+    </div>
+  </div>
+  <section class="panel"><div><h2>What each source says</h2><p class="sub">All three sources read positive gamma, but their pivots are far apart (TLADe ZG 7255, Tanuki HVL 7135, XF gex flip 7099), so per H4 I weighted Tanuki as the freshest (15:59 snapshot) and labeled TLADe&#x27;s Friday 13:00 structure stale (D10).</p></div><div class="sources"><div class="src" style="--c: var(--gamma)"><h3>TLADe</h3><p style="margin:0;font-size:13px">Positive gamma above zero gamma 7255 with the 7394 $1700M call wall as the main resistance, but the structure is from Friday 13:00 and is stale for Monday [D1, D3, D10].</p></div><div class="src" style="--c: var(--info)"><h3>XposureFlow</h3><p style="margin:0;font-size:13px">Projected GEX is +60.4 with GW1 7321.5, GW2 7348 and GW3 7364 marking the reaction zones and the gex flip far below at 7099 [D5, D6].</p></div><div class="src" style="--c: var(--pivot)"><h3>TanukiTrade</h3><p style="margin:0;font-size:13px">Spot is above HVL 7135 so moves are dampened, with Ab3 and P1 at 7316-7321.5 under price and C1/Ab1 pinning 7364 at price [D7, D8, D3].</p></div><div class="src" style="--c: var(--long)"><h3>Market profile</h3><p style="margin:0;font-size:13px">Friday was a P-shaped double-distribution day (short covering, not new buying) with value 7306-7382 migrating higher and a buying tail 7242.25-7267 below [M3, M7, M8, M9].</p></div></div></section>
+  <section class="panel rules"><div><h3>Rules</h3><ul><li>No trades before 10:00 ET (K1).</li><li>A+ on touch after 10:00; all other grades need two 5-minute closes in or beyond the zone (K2).</li><li>Limit orders inside the zone only; never chase (K3).</li><li>Stop 3 ticks past the next reference level beyond the zone (K4, v2; Dalton MoM 2013 p.275). Stop-market orders.</li><li>T1 = 3 ticks in front of the first reference level past the zone when it is nearer than the planned T1; 2 off at T1, runner to the last target (K6, v2; MoM p.144).</li><li>Key level plays: fade in positive gamma, break in negative gamma, from 10:00; reference plays, not graded setups (K7, v2; D1).</li><li>Scenarios switch on two 30-minute closes (K5).</li><li>Bias and line basis: pivot H8 H1 H2; change H8 M1 K5; inval H8; bias M7 M9 M15 D1 D7 H4 D10.</li><li>Rule IDs are defined in claude_plan\reference\vats_rules.md.</li></ul></div><div><h3>VATS checks this run</h3><ul><li>None this run.</li></ul></div><div><h3>Review</h3><ul><li>Friday&#x27;s bull plan was right: the 7242.25 low held above CHANGE 7209.25 and just above the zero gamma long&#x27;s 7240.75 stop, and price rallied to 7383.75, just short of the untouched 7387-7395 short zone.</li></ul></div></section>
+  
+<section id="vats-plan" style="max-width:1200px;margin:24px auto;padding:16px;border:1px solid #2a3a2e;
+  border-radius:8px;background:#0a160d;color:#3dff7a;font:13px/1.5 Consolas,ui-monospace,monospace">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px">
+    <b style="font-size:15px">Scenario Map plan string</b>
+    <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('vats-plan-text').textContent)
+      .then(()=>{this.textContent='Copied'; setTimeout(()=>this.textContent='Copy',1500)})"
+      style="background:#3dff7a;color:#050c07;border:0;border-radius:4px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer">Copy</button>
+  </div>
+  <pre id="vats-plan-text" style="margin:0;white-space:pre-wrap;word-break:break-all;user-select:all">D,2026-12-21;P,VAH,7382;P,VAL,7306;P,POC,7360;P,PLOW,7242.25;P,PIVOT,7316;P,CHANGE,7306.25;P,INVAL,7291.5;P,SETTLE,7374.75;P,ZG,7255;P,NARROWIB,40;P,FAST,14;P,BIAS,1;L,TK CV,7475,1;L,TK D-,7465,1;L,TK C4,7425,1;L,TL charm magnet,7419,1;L,XF 7412.25 -11.9B / TK C5 / TK Ab2,7413.5,2;L,TK C3 / TK C2,7402.5,1;L,TL call wall 7394 $1700M / TK P2 / TL pot res,7392.75,3;L,Fri VAH / Fri high / Fri selling tail,7383,1;L,XF 7372 9.5B / Fri settle,7373,2;L,TK C1 / XF GW3 / TK Ab1,7364,3;L,Fri POC / TK C7,7358.25,2;L,XF GW2 / TL call wall 7349 $361M,7348,2;L,TK P1 / XF GW1 / XF 7321.5 12.9B / TK cT,7321.5,3;L,Fri IB high / TK Ab3 / TL pot magnet,7316,3;L,Fri VAL / TL EMH,7306.25,2;L,TL call wall 7294 $486M,7294,1;L,TL VBH,7279,1;L,TL call wall 7269 $1100M / TK D+ / TK C6 / TL pot supp (ex-res),7267.25,3;L,TL zero gamma,7255,1;L,Fri low / Fri IB low / Fri buying tail,7242.25,1;L,TL max pain / TL put wall 7219 $498M,7219,1;W,7394,1.700;W,7269,1.100;W,7219,0.498;W,7294,0.486;W,7349,0.361;W,7199,0.306;N,No-trade: Fri POC / TK C1 Ab1 / XF GW3 pin,7356,7366;S,Fri IB high / TK Ab3 / TK P1 / XF GW1 pullback lon,L,7312,7322,7305.5,7347.25,7357.5,7381.25,A+,C;S,XF GW2 / TL 7349 wall pullback long,L,7344,7352,7320.75,7357.5,7372.25,7381.25,B,C;S,TL 7394 call wall / TK P2 / Fri high fade,S,7387,7395,7403.25,7383.75,7373.75,7364.75,B,X;S,XF 7412 / TK C5 / TK Ab2 fade,S,7409,7417,7419.75,7403.25,7393.5,7383.75,B,X;K,TK C1 / XF GW3,S,7364,7373.75,7359,F;K,Fri POC / TK C7,L,7358.25,7347.25,7363.25,F;K,XF 7372 9.5B / Fri settle,S,7373,7382.75,7364.75,F;K,TK C3 / TK C2,S,7402.5,7414.25,7393.5,F;K,Fri VAL / TL EMH,L,7306.25,7293.25,7315.25,F;K,TK C4,S,7425,7465.75,7419.75,F;K,TL call wall 7294 $486M,L,7294,7278.25,7305.25,F;K,TL VBH,L,7279,7266.5,7293.25,F;K,TL call wall 7269 $1100M / TK D+,L,7267.25,7254.25,7278.25,F;K,TK D-,S,7465,7475.75,7425.75,F;K,TL zero gamma,L,7255,7241.5,7266.5,F;K,Fri low / Fri IB low,L,7242.25,7218.25,7254.25,F;T,A,Below Friday low 7242 and TLADe zero gamma 7255 the bull plan is void. No longs on first touch. Wait for a new plan.;T,B,Back above 7242 after A is a failed break lower. Use only the K7 key level plays at 7255 and 7267 until price reclaims 7306.;T,C,Inside Friday range buy pullbacks to 7312-7322 then 7344-7352 after 10:00. Skip the 7356-7366 POC pin. Targets 7358 then 7373 then 7383.;T,X,Above 7382 on two 30m closes do not chase longs. Fade 7387-7395 on rejection back under 7383 and fade 7409-7417 next.;T,W,Two 30m closes below Friday VAL 7306 flip the bias short. Stop new longs and sell failed bounces under 7306 toward 7294 then 7267.;T,I,Below 7291.5 the plan is invalidated. Stand aside until the next plan. Above TLADe zero gamma 7255 dealers still buy dips.;T,PRE,Open inside Friday value near the 7360 POC. No trades before 10:00. Wait for a pullback into 7312-7322 or a test of 7387-7395.</pre>
+  <div style="margin-top:8px;color:#1f9e4a">Paste into the Scenario Map indicator's "Plan string" input.</div>
+</section>
+<footer><div>Built from the VATS data run. Grades count agreeing sources; they are not measured win rates. Educational analysis, not personalized financial advice.</div></footer>
+</div>
+<script>
+const D = {"levels": [{"p": 7255.0, "n": "TL zero gamma", "w": 1}, {"p": 7267.25, "n": "TL call wall 7269 $1100M / TK D+ / TK C6", "w": 3}, {"p": 7279.0, "n": "TL VBH", "w": 1}, {"p": 7294.0, "n": "TL call wall 7294 $486M", "w": 1}, {"p": 7306.25, "n": "Fri VAL / TL EMH", "w": 2}, {"p": 7316.0, "n": "Fri IB high / TK Ab3 / TL pot magnet", "w": 3}, {"p": 7321.5, "n": "TK P1 / XF GW1 / XF 7321.5 12.9B", "w": 3}, {"p": 7348.0, "n": "XF GW2 / TL call wall 7349 $361M", "w": 2}, {"p": 7358.25, "n": "Fri POC / TK C7", "w": 2}, {"p": 7364.0, "n": "TK C1 / XF GW3 / TK Ab1", "w": 3}, {"p": 7373.0, "n": "XF 7372 9.5B / Fri settle", "w": 2}, {"p": 7383.0, "n": "Fri VAH / Fri high / Fri selling tail", "w": 1}, {"p": 7392.75, "n": "TL call wall 7394 $1700M / TK P2 / TL pot res", "w": 3}, {"p": 7402.5, "n": "TK C3 / TK C2", "w": 1}, {"p": 7413.5, "n": "XF 7412.25 -11.9B / TK C5 / TK Ab2", "w": 2}, {"p": 7419.0, "n": "TL charm magnet", "w": 1}, {"p": 7425.0, "n": "TK C4", "w": 1}, {"p": 7465.0, "n": "TK D-", "w": 1}, {"p": 7475.0, "n": "TK CV", "w": 1}], "walls": [[7394.0, 1.7], [7349.0, 0.361], [7294.0, 0.486], [7269.0, 1.1], [7219.0, 0.498], [7199.0, 0.306]], "setups": [{"lo": 7312.0, "hi": 7322.0, "side": "L", "label": "A+ \u25b2 Fri IB high / TK  \u00b7 stop 7305.5"}, {"lo": 7344.0, "hi": 7352.0, "side": "L", "label": "B \u25b2 XF GW2 / TL 7349  \u00b7 stop 7320.75"}, {"lo": 7387.0, "hi": 7395.0, "side": "S", "label": "B \u25bc TL 7394 call wall \u00b7 stop 7403.25"}, {"lo": 7409.0, "hi": 7417.0, "side": "S", "label": "B \u25bc XF 7412 / TK C5 / \u00b7 stop 7419.75"}], "no_trade": [[7356.0, 7366.0]], "pivot": 7316.0, "change": 7306.25, "inval": 7291.5, "spot": 7363.75, "bias": 1};
+
+(function () {
+  const svg = document.getElementById('ladder'), NS = 'http://www.w3.org/2000/svg';
+  const ps = [].concat(D.levels.map(l => l.p), D.setups.flatMap(s => [s.lo, s.hi]), [D.pivot, D.change, D.inval]).filter(x => x != null);
+  const HI = Math.ceil((Math.max(...ps) + 10) / 25) * 25, LO = Math.floor((Math.min(...ps) - 10) / 25) * 25;
+  const TOP = 30, H = 840, K = H / (HI - LO), y = p => TOP + (HI - p) * K;
+  svg.setAttribute('viewBox', '0 0 680 ' + (TOP + H + 20));
+  const AX = 84, WALL_X = 92, WALL_MAX = 108, SET_X = 210, SET_W = 200, LINE_END = 416, LBL_X = 424;
+  function el(t, a, txt) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+  for (let p = LO; p <= HI; p += 25) { el('text', {x: AX - 8, y: y(p) + 3.5, 'text-anchor': 'end', style: 'fill: var(--muted); font: 10px var(--mono)'}, p); el('line', {x1: AX - 4, x2: AX, y1: y(p), y2: y(p), style: 'stroke: var(--line-strong)'}); }
+  el('line', {x1: AX, x2: AX, y1: TOP - 10, y2: TOP + H, style: 'stroke: var(--line-strong); stroke-width: 1.5'});
+  [['WALLS', WALL_X], ['SETUP ZONES', SET_X], ['LEVELS', LBL_X]].forEach(([t, x]) => el('text', {x, y: 14, style: 'fill: var(--muted); font: 600 9.5px var(--mono); letter-spacing: .08em'}, t));
+  D.no_trade.forEach(([a, b]) => { if (a == null || b == null) return; el('rect', {x: WALL_X, y: y(Math.max(a, b)), width: SET_X + SET_W - WALL_X, height: Math.abs(y(a) - y(b)), style: 'fill: var(--line-strong); opacity: .18'}); });
+  let lastY = -99;
+  D.levels.slice().sort((a, b) => b.p - a.p).forEach(l => {
+    if (l.p < LO || l.p > HI) return;
+    el('line', {x1: AX, x2: LINE_END, y1: y(l.p), y2: y(l.p), style: 'stroke: ' + (l.w >= 3 ? 'var(--fg)' : 'var(--line-strong)') + '; stroke-width: ' + (l.w >= 3 ? 1.4 : 1) + '; opacity: ' + (l.w >= 3 ? .75 : .5)});
+    let ty = y(l.p) + 3.5; if (ty - lastY < 12) ty = lastY + 12; lastY = ty;
+    el('text', {x: LBL_X, y: ty, style: 'fill: var(--fg); font: ' + (l.w >= 3 ? 600 : 400) + ' 11px var(--body)'}, String(l.p) + '  ' + (l.n.length > 36 ? l.n.slice(0, 35) + '…' : l.n));
+  });
+  const wmax = Math.max(0.001, ...D.walls.map(w => w[1]));
+  D.walls.forEach(([p, b]) => { if (p >= LO && p <= HI) el('rect', {x: WALL_X, y: y(p) - 3.5, width: WALL_MAX * b / wmax, height: 7, rx: 2, style: 'fill: var(--gamma); opacity: .85'}); });
+  [[D.inval, 'INVAL', true], [D.change, 'CHANGE', true], [D.pivot, 'PIVOT', false]].forEach(([p, n, dash]) => { if (p == null) return;
+    el('line', {x1: AX, x2: LINE_END, y1: y(p), y2: y(p), style: 'stroke: var(--pivot); stroke-width: 2' + (dash ? '; stroke-dasharray: 6 4' : '')});
+    el('rect', {x: 2, y: y(p) - 8, width: 74, height: 16, rx: 3, style: 'fill: var(--pivot)'});
+    el('text', {x: 39, y: y(p) + 3.5, 'text-anchor': 'middle', style: 'fill: var(--pill-ink); font: 600 9.5px var(--mono)'}, n + ' ' + p); });
+  D.setups.forEach(s => { const c = s.side === 'S' ? 'var(--short)' : 'var(--long)';
+    el('rect', {x: SET_X, y: y(s.hi), width: SET_W, height: Math.max(4, y(s.lo) - y(s.hi)), rx: 2, style: 'fill: var(--panel)'});
+    el('rect', {x: SET_X, y: y(s.hi), width: SET_W, height: Math.max(4, y(s.lo) - y(s.hi)), rx: 2, style: 'fill: ' + c + '; fill-opacity: .3; stroke: ' + c});
+    el('text', {x: SET_X + 6, y: y((s.lo + s.hi) / 2) + 3.5, style: 'fill: ' + c + '; font: 600 10.5px var(--body)'}, s.label); });
+  if (D.spot != null && D.spot >= LO && D.spot <= HI) { el('path', {d: 'M ' + (AX - 1) + ' ' + (y(D.spot) - 5) + ' L ' + (AX + 7) + ' ' + y(D.spot) + ' L ' + (AX - 1) + ' ' + (y(D.spot) + 5) + ' Z', style: 'fill: var(--info)'}); }
+})();
+
+</script></body></html>
